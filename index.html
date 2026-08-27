@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huey-Pilot-Hero — Character Build Record</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Palette off the footage: olive drab, wet shadow, one signal-orange accent
+     borrowed from the smoke grenade. */
+  --base:        #16190f;
+  --base-raise:  #1e2216;
+  --base-edge:   #2f3524;
+  --emulsion:    #d2d4c4;
+  --halide:      #8f9678;
+  --halide-dim:  #666c54;
+  --flare:       #e0691f;
+  --flare-dim:   #8c4415;
+
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --measure: 68ch;
+  --cdn: "";
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--base);
+  color:var(--emulsion);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+
+.grain{
+  position:fixed; inset:0; z-index:9999; pointer-events:none;
+  opacity:.15; mix-blend-mode:overlay;
+}
+@media (prefers-reduced-motion: no-preference){
+  .grain{animation:churn .6s steps(3) infinite}
+}
+@keyframes churn{
+  0%{transform:translate(0,0)}
+  33%{transform:translate(-1.5%,1%)}
+  66%{transform:translate(1%,-1.5%)}
+  100%{transform:translate(0,0)}
+}
+
+a{color:var(--flare); text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--flare); outline-offset:3px}
+
+.wrap{max-width:1180px; margin:0 auto; padding:0 var(--gutter)}
+
+/* ─── SLATE ─────────────────────────────────────────────── */
+.slate{
+  border-bottom:1px solid var(--base-edge);
+  padding:clamp(2.5rem,7vw,5.5rem) 0 clamp(2rem,5vw,3.5rem);
+}
+.slate .eyebrow{
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.22em;
+  text-transform:uppercase; color:var(--halide-dim); margin:0 0 1.75rem;
+}
+.slate h1{
+  font-family:var(--display); font-weight:700;
+  font-size:clamp(3rem,11vw,7.5rem); line-height:.86;
+  letter-spacing:-.01em; text-transform:uppercase;
+  margin:0 0 .5rem;
+}
+.slate h1 em{font-style:normal; color:var(--flare); display:block}
+.burnin{
+  font-family:var(--display); font-weight:400;
+  font-size:clamp(1rem,2.6vw,1.5rem); letter-spacing:.04em;
+  color:var(--halide); margin:0 0 2.5rem;
+}
+.slate .lede{
+  font-size:clamp(1rem,1.6vw,1.15rem); max-width:var(--measure); margin:0;
+}
+
+.specrail{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:1px; background:var(--base-edge);
+  border:1px solid var(--base-edge); margin-top:2.75rem;
+}
+.specrail div{background:var(--base); padding:.9rem 1rem}
+.specrail dt{
+  font-family:var(--mono); font-size:.62rem; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--halide-dim); margin:0 0 .3rem;
+}
+.specrail dd{
+  font-family:var(--display); font-size:1.35rem; font-weight:600;
+  margin:0;
+}
+
+/* ─── SECTIONS ──────────────────────────────────────────── */
+.band{padding:clamp(3rem,8vw,6rem) 0; border-bottom:1px solid var(--base-edge)}
+.band-head{margin:0 0 2.5rem}
+.band-head .num{
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.2em;
+  color:var(--flare); display:block; margin-bottom:.6rem;
+}
+.band-head h2{
+  font-family:var(--display); font-weight:700; text-transform:uppercase;
+  font-size:clamp(1.9rem,5vw,3.2rem); line-height:1;
+  margin:0 0 .75rem;
+}
+.band-head p{color:var(--halide); max-width:var(--measure); margin:0}
+
+.prose{max-width:var(--measure)}
+.prose p{margin:0 0 1.1rem}
+.prose strong{color:var(--emulsion); font-weight:600}
+
+/* ─── IMAGERY ───────────────────────────────────────────── */
+figure{margin:0}
+figcaption{
+  font-family:var(--mono); font-size:.66rem; letter-spacing:.13em;
+  text-transform:uppercase; color:var(--halide-dim); padding-top:.6rem;
+}
+.plate{
+  display:block; width:100%; height:auto;
+  border:1px solid var(--base-edge); background:var(--base-raise);
+}
+.hero-plate{margin-top:2.75rem}
+.gallery{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:1.75rem; margin-top:2.5rem;
+}
+.reels{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(380px,1fr));
+  gap:1.75rem; margin-top:2.75rem;
+}
+.reels video{
+  display:block; width:100%; height:auto;
+  border:1px solid var(--base-edge); background:#000;
+}
+.reels .slug{
+  font-family:var(--display); text-transform:uppercase; font-weight:600;
+  font-size:1.15rem; margin:0 0 .55rem;
+}
+.reels .slug span{
+  font-family:var(--mono); font-size:.66rem; letter-spacing:.13em;
+  color:var(--flare); display:block; font-weight:400; margin-bottom:.2rem;
+}
+
+/* ─── FILMSTRIP ─────────────────────────────────────────── */
+.strip{list-style:none; margin:0; padding:0}
+.frame{
+  display:grid; grid-template-columns:2.25rem 1fr;
+  border-left:1px solid var(--base-edge);
+  border-right:1px solid var(--base-edge);
+  border-top:1px solid var(--base-edge);
+  background:var(--base-raise);
+}
+.frame:last-child{border-bottom:1px solid var(--base-edge)}
+.perf{
+  border-right:1px solid var(--base-edge);
+  display:flex; flex-direction:column; align-items:center;
+  justify-content:flex-start; gap:.55rem; padding:.9rem 0;
+  background:var(--base);
+}
+.perf i{display:block; width:.7rem; height:.9rem; border-radius:2px; background:var(--base-edge)}
+.frame-body{padding:1.1rem 1.35rem 1.3rem}
+.frame-meta{display:flex; flex-wrap:wrap; align-items:baseline; gap:.75rem; margin-bottom:.45rem}
+.take{
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.14em;
+  color:var(--flare); text-transform:uppercase;
+}
+.frame h3{
+  font-family:var(--display); font-weight:600; text-transform:uppercase;
+  font-size:1.3rem; margin:0;
+}
+.frame p{margin:0; color:var(--halide); font-size:.95rem}
+.frame figure{margin-top:.95rem}
+.note{
+  display:block; margin-top:.7rem; padding-left:.85rem;
+  border-left:2px solid var(--flare-dim);
+  font-size:.88rem; color:var(--halide);
+}
+.note b{color:var(--emulsion); font-weight:600}
+
+/* ─── RULES ─────────────────────────────────────────────── */
+.rules{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1px; background:var(--base-edge); border:1px solid var(--base-edge);
+}
+.rule{background:var(--base); padding:1.4rem 1.5rem}
+.rule h3{
+  font-family:var(--display); font-weight:600; text-transform:uppercase;
+  font-size:1.15rem; margin:0 0 .55rem;
+}
+.rule p{margin:0; font-size:.92rem; color:var(--halide)}
+.rule .bad, .rule .good{
+  font-family:var(--mono); font-size:.8rem; display:block; margin-top:.7rem;
+  padding:.45rem .6rem; border-radius:2px;
+}
+.rule .bad{background:rgba(224,105,31,.07); color:var(--halide); border-left:2px solid var(--flare-dim)}
+.rule .good{background:rgba(143,150,120,.08); color:var(--emulsion); border-left:2px solid var(--halide-dim)}
+
+/* ─── OPEN ITEMS ────────────────────────────────────────── */
+.open{list-style:none; margin:2rem 0 0; padding:0}
+.open li{
+  border-top:1px solid var(--base-edge); padding:1.05rem 0 1.05rem 2.4rem;
+  position:relative; color:var(--halide); font-size:.95rem;
+}
+.open li:last-child{border-bottom:1px solid var(--base-edge)}
+.open li::before{
+  content:"×"; position:absolute; left:.6rem; top:1.05rem;
+  color:var(--flare); font-family:var(--mono); font-size:1rem;
+}
+.open b{color:var(--emulsion); font-weight:600; display:block}
+
+/* ─── LEDGER ────────────────────────────────────────────── */
+.scroller{overflow-x:auto; -webkit-overflow-scrolling:touch}
+table{border-collapse:collapse; width:100%; min-width:680px; font-size:.88rem}
+caption{
+  text-align:left; font-family:var(--mono); font-size:.68rem;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--halide-dim);
+  padding-bottom:.9rem;
+}
+th,td{text-align:left; padding:.7rem .9rem; border-bottom:1px solid var(--base-edge); vertical-align:top}
+th{
+  font-family:var(--mono); font-size:.66rem; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--halide-dim); font-weight:500;
+  border-bottom-color:var(--halide-dim);
+}
+td{color:var(--halide)}
+td:first-child{
+  color:var(--emulsion); font-family:var(--display); font-size:1.05rem;
+  font-weight:500; text-transform:uppercase; white-space:nowrap;
+}
+td.id{font-family:var(--mono); font-size:.76rem; color:var(--halide-dim)}
+
+footer{padding:clamp(2.5rem,6vw,4rem) 0 4rem}
+footer p{
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.1em;
+  color:var(--halide-dim); margin:0 0 .5rem; text-transform:uppercase;
+}
+
+@media (max-width:600px){
+  .frame{grid-template-columns:1fr}
+  .perf{display:none}
+}
+</style>
+</head>
+<body>
+
+<svg class="grain" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/></filter>
+  <rect width="100%" height="100%" filter="url(#g)"/>
+</svg>
+
+<header class="slate">
+  <div class="wrap">
+    <p class="eyebrow">Character build record &nbsp;/&nbsp; Higgsfield pipeline</p>
+    <h1>Huey<br>Pilot<br><em>Hero</em></h1>
+    <p class="burnin">"Western Mind Eastern Heart" Huey Pilot &nbsp;·&nbsp; 8-26-2026</p>
+    <p class="lede">US Army Air Cavalry UH-1B pilot, Vietnam circa 1965. Built from period photographic reference across five sheet passes, registered as a reusable Element, then taken into environment plates and motion. This is the record of what he is, what it took, and what is still unresolved.</p>
+
+    <dl class="specrail">
+      <div><dt>Element</dt><dd>Huey-Pilot-Hero</dd></div>
+      <div><dt>Category</dt><dd>Character</dd></div>
+      <div><dt>Format</dt><dd>21:9</dd></div>
+      <div><dt>Stock</dt><dd>16mm</dd></div>
+      <div><dt>Sheet passes</dt><dd>5</dd></div>
+    </dl>
+
+    <figure class="hero-plate">
+      <img class="plate" loading="lazy"
+        src="https://d8j0ntlcm91z4.cloudfront.net/user_3ILj201rK7AaiazF7ruefMfDVlZ/hf_20260826_090933_07c8cb98-20f0-4965-bce0-33ddd08399b2.png"
+        alt="Approved three-panel character sheet of the Huey pilot: front full body, rear full body, and close-up of face and chest.">
+      <figcaption>Approved sheet · job 07c8cb98</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <div class="band-head">
+      <span class="num">§ 01</span>
+      <h2>The character</h2>
+      <p>Built from period photographs supplied as reference, not invented from description.</p>
+    </div>
+    <div class="prose">
+      <p>Male US Army Air Cavalry UH-1B pilot, Vietnam circa 1965. Late twenties, athletic build, short military haircut, clean-shaven with stubble, sweaty sunburnt skin.</p>
+      <p><strong>Helmet.</strong> APH-5 — olive drab shell, cross-shaped visor knob on the crown with the vertical track running forward, black leather ear cups, woven olive webbing chin strap running to a single hard moulded chin cup. Dense black flip visor down over the eyes. One boom microphone, right side only. A large 1st Cavalry Division decal on the side of the shell above the ear cup: yellow-gold shield, black horse head, heavy diagonal bar, AIR CAVALRY tab.</p>
+      <p><strong>Body.</strong> Heavily weathered olive drab OG-107 flying suit — uneven sun-bleaching across the shoulders, ground-in dirt on thighs and forearms, sweat staining, oil and hydraulic smudges, snags and a crude repair stitch. Over it the aircrew chicken plate: front carrier with document pocket, matching back carrier, broad shoulder straps.</p>
+      <p><strong>Kit.</strong> Brown leather knife sheath strapped vertically on the chest. Black flap holster on the right hip carrying a snub-nosed .38 revolver. Olive-grey Nomex flight gloves. Trousers bloused into two-material Vietnam-era jungle boots — black leather lowers, olive canvas uppers, visible seam between.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="band-head">
+      <span class="num">§ 02</span>
+      <h2>The build</h2>
+      <p>Five sheet passes. Each note below was a failure caught on review.</p>
+    </div>
+
+    <ol class="strip">
+      <li class="frame">
+        <div class="perf"><i></i><i></i><i></i></div>
+        <div class="frame-body">
+          <div class="frame-meta"><span class="take">Take 01</span><h3>First pass</h3></div>
+          <p>Three-panel sheet built from the description plus period reference. Counts pinned up front — one boom mic, one holster, one visor, one chest rig — rather than corrected after.</p>
+          <span class="note"><b>Carried over from the previous character:</b> anything mirrorable gets an explicit count in the first prompt, not the third.</span>
+        </div>
+      </li>
+
+      <li class="frame">
+        <div class="perf"><i></i><i></i><i></i></div>
+        <div class="frame-body">
+          <div class="frame-meta"><span class="take">Take 02</span><h3>Green, tucked, rearmed</h3></div>
+          <p>Beige flight suit pulled to OG-107 olive. Trousers bloused. Brown cartridge-loop rig replaced with a black flap holster and a snub .38. Knife moved to the chest.</p>
+          <span class="note"><b>Learned:</b> naming the wrong colours — beige, tan, khaki, sand, cream — works better than naming the right one.</span>
+        </div>
+      </li>
+
+      <li class="frame">
+        <div class="perf"><i></i><i></i><i></i></div>
+        <div class="frame-body">
+          <div class="frame-meta"><span class="take">Take 03</span><h3>Boots and materials</h3></div>
+          <p>Generic combat boots replaced with correct jungle boots, described as two materials with a visible seam. Chin strap rebuilt from moulded plastic into woven webbing plus one hard cup. Visor attacked as optics rather than colour.</p>
+        </div>
+      </li>
+
+      <li class="frame">
+        <div class="perf"><i></i><i></i><i></i></div>
+        <div class="frame-body">
+          <div class="frame-meta"><span class="take">Take 04</span><h3>The insignia — three attempts</h3></div>
+          <p>The Cav decal refused to move to the side of the helmet across three passes, because every prompt phrased it as a <em>move</em>. Models preserve what is in the reference and add to it; they do not relocate.</p>
+          <span class="note"><b>The fix:</b> split into two operations. Erase from the old position and paint bare shell over it. Then add fresh at a landmark — "directly above the ear cup, slightly behind, midway between crown and shell edge."</span>
+          <figure>
+            <img class="plate" loading="lazy"
+              src="https://d8j0ntlcm91z4.cloudfront.net/user_3ILj201rK7AaiazF7ruefMfDVlZ/hf_20260826_090345_b82aa4da-8baf-4493-9943-ad7152960961.png"
+              alt="Character sheet pass showing the pilot with corrected boots, webbing chin strap and weathered olive flight suit.">
+            <figcaption>Before the insignia fix · job b82aa4da</figcaption>
+          </figure>
+        </div>
+      </li>
+
+      <li class="frame">
+        <div class="perf"><i></i><i></i><i></i></div>
+        <div class="frame-body">
+          <div class="frame-meta"><span class="take">Take 05</span><h3>Approved → Element</h3></div>
+          <p>Visor pushed to dense black with a single tight glint. Combat weathering increased. Realism pass on skin and materials. Burn-in and dividers then stripped and the clean plate registered as the Element.</p>
+          <figure>
+            <img class="plate" loading="lazy"
+              src="https://d8j0ntlcm91z4.cloudfront.net/user_3ILj201rK7AaiazF7ruefMfDVlZ/hf_20260826_091203_7c96fb9c-36b6-4a65-9098-5a4eeefb53ea.png"
+              alt="Clean three-panel plate with title and dividers removed, used to register the Element.">
+            <figcaption>The plate the Element was built from · job 7c96fb9c</figcaption>
+          </figure>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="band-head">
+      <span class="num">§ 03</span>
+      <h2>Environment plates</h2>
+      <p>Cinema Studio Image 2.5. Every structural decision — camera height, angle, subject scale, foreground density — is fixed here and cannot be changed by a video prompt.</p>
+    </div>
+    <div class="gallery">
+      <figure>
+        <img class="plate" loading="lazy"
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_3ILj201rK7AaiazF7ruefMfDVlZ/hf_20260826_092559_3aebc3cb-61d4-458a-94fa-f1503cf548a1.png"
+          alt="Wide shot from inside a cave looking out at a crashed Huey helicopter beside a jungle river with orange smoke.">
+        <figcaption>Crash site, cave wide · job 3aebc3cb</figcaption>
+      </figure>
+      <figure>
+        <img class="plate" loading="lazy"
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_3ILj201rK7AaiazF7ruefMfDVlZ/hf_20260826_142152_37d4b486-5d6d-4f66-b20b-52c78d8668d8.png"
+          alt="Water-level shot from inside the cave with a camouflaged figure in the river aiming a launcher at the wreck.">
+        <figcaption>Water level, two characters · job 37d4b486</figcaption>
+      </figure>
+      <figure>
+        <img class="plate" loading="lazy"
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_3ILj201rK7AaiazF7ruefMfDVlZ/hf_20260827_015847_80db8048-b2bd-4a2a-9b7e-776ef8ace16b.png"
+          alt="Side-on tracking plate of the pilot sprinting downhill through dark closed-canopy jungle in heavy rain.">
+        <figcaption>Jungle run, side-on · job 80db8048</figcaption>
+      </figure>
+      <figure>
+        <img class="plate" loading="lazy"
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_3ILj201rK7AaiazF7ruefMfDVlZ/hf_20260827_021832_2a4ceb7f-9eb4-4e61-946d-1d3dbd071562.png"
+          alt="Final run plate with visor raised, facial wound, mud and heavy foreground foliage.">
+        <figcaption>Jungle run, final · job 2a4ceb7f</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="band-head">
+      <span class="num">§ 04</span>
+      <h2>Motion</h2>
+      <p>Seedance 2.0, off approved plates. 21:9, 720p test resolution.</p>
+    </div>
+    <div class="reels">
+      <figure>
+        <p class="slug"><span>Job 4ccfa859 · 5s</span>The stalk</p>
+        <video controls preload="metadata"
+          poster="https://d8j0ntlcm91z4.cloudfront.net/user_3ILj201rK7AaiazF7ruefMfDVlZ/hf_20260826_141429_483864c4-68e7-49ac-94c9-86b434d7d87b.png"
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_3ILj201rK7AaiazF7ruefMfDVlZ/hf_20260826_141604_4ccfa859-8b87-44a2-8778-3520c2862409.mp4"></video>
+        <figcaption>Camera in the water, slow creep, launcher held and never fired</figcaption>
+      </figure>
+      <figure>
+        <p class="slug"><span>Job 7fc6efca · 5s</span>The stalk, tracer pass</p>
+        <video controls preload="metadata"
+          poster="https://d8j0ntlcm91z4.cloudfront.net/user_3ILj201rK7AaiazF7ruefMfDVlZ/hf_20260826_142152_37d4b486-5d6d-4f66-b20b-52c78d8668d8.png"
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_3ILj201rK7AaiazF7ruefMfDVlZ/hf_20260826_142342_7fc6efca-2110-4d50-9d0a-2a99d34dc06f.mp4"></video>
+        <figcaption>Heavy tracer through the treeline, AK and mortar bed</figcaption>
+      </figure>
+      <figure>
+        <p class="slug"><span>Job 1d66fe92 · 6s</span>The run</p>
+        <video controls preload="metadata"
+          poster="https://d8j0ntlcm91z4.cloudfront.net/user_3ILj201rK7AaiazF7ruefMfDVlZ/hf_20260827_015847_80db8048-b2bd-4a2a-9b7e-776ef8ace16b.png"
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_3ILj201rK7AaiazF7ruefMfDVlZ/hf_20260827_020100_1d66fe92-d73c-403c-82ba-9c78ef2ffee4.mp4"></video>
+        <figcaption>Lateral dolly, downhill sprint, two glances back</figcaption>
+      </figure>
+      <figure>
+        <p class="slug"><span>Job f4f0d271 · 6s</span>The run, final</p>
+        <video controls preload="metadata"
+          poster="https://d8j0ntlcm91z4.cloudfront.net/user_3ILj201rK7AaiazF7ruefMfDVlZ/hf_20260827_021832_2a4ceb7f-9eb4-4e61-946d-1d3dbd071562.png"
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_3ILj201rK7AaiazF7ruefMfDVlZ/hf_20260827_022137_f4f0d271-49a3-4f69-97eb-aa511c60628f.mp4"></video>
+        <figcaption>Faster, weaving path, terror, heavy panting and mortar fire</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="band-head">
+      <span class="num">§ 05</span>
+      <h2>What this build taught</h2>
+      <p>Every rule below came from a failure on this character, not from theory.</p>
+    </div>
+    <div class="rules">
+
+      <div class="rule">
+        <h3>Models don't move things</h3>
+        <p>A relocation request gets ignored, because the model preserves the reference and adds to it. Split it into an erase and an add, and anchor the new position to a physical landmark.</p>
+        <span class="bad">✕ "move the insignia to the side of the helmet"</span>
+        <span class="good">✓ "erase it and paint bare olive shell there. then add a new decal centred directly above the ear cup, slightly behind, midway between crown and shell edge"</span>
+      </div>
+
+      <div class="rule">
+        <h3>Absences don't render</h3>
+        <p>"Empty holster" failed three times. The model has no way to draw nothing. Name the object to delete, then describe a positive thing to draw in its place.</p>
+        <span class="bad">✕ "the holster is empty"</span>
+        <span class="good">✓ "erase the grip, frame and barrel. paint stiff moulded leather with the flap folded back and a dark open cavity inside"</span>
+      </div>
+
+      <div class="rule">
+        <h3>Edits preserve, generations replace</h3>
+        <p>A reference-guided edit is the wrong tool for changing an entire environment — it will hold the source and barely move. Small change: edit. New world: generate fresh and accept the pose will shift.</p>
+      </div>
+
+      <div class="rule">
+        <h3>Camera angle is geometry</h3>
+        <p>"Tracking shot" drifted into a leading shot. Stating the angle mathematically fixed it, along with explicit negatives.</p>
+        <span class="good">✓ "camera perpendicular to his path at ninety degrees, subject moving parallel to the film plane, shoulder line square to lens — not ahead, not leading, not three-quarter"</span>
+      </div>
+
+      <div class="rule">
+        <h3>Everything structural is in the plate</h3>
+        <p>Camera height, angle, subject scale, foreground density, crash damage, costume, weather inside a sheltered space — all baked into the start frame. No video prompt can change them. Fix the plate first, always.</p>
+      </div>
+
+      <div class="rule">
+        <h3>Ban the wrong answer by name</h3>
+        <p>Positive description alone drifts. Listing what must not appear is what holds — the wrong colour family, the wrong forest type, the wrong lighting.</p>
+        <span class="good">✓ "no beige, tan, khaki, sand or cream" &nbsp;·&nbsp; "no conifers, no temperate woodland, not a Northern California river"</span>
+      </div>
+
+      <div class="rule">
+        <h3>Give the canopy something to draw</h3>
+        <p>"Closed canopy" read as an open clearing until it was specified as visible geometry rather than an absence of sky.</p>
+        <span class="good">✓ "undersides of branches and boughs arching across the top of frame, many trunks at every depth, some crossing between lens and subject"</span>
+      </div>
+
+      <div class="rule">
+        <h3>Imperfection is what breaks CGI</h3>
+        <p>Asking for realism does little. Asking for specific optical flaws does a lot — lens dirt and water spots, dust in the gate, chromatic aberration, blown highlights, halation, heavy grain.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="band-head">
+      <span class="num">§ 06</span>
+      <h2>Open items</h2>
+      <p>Unresolved as of this record.</p>
+    </div>
+    <ul class="open">
+      <li><b>The hip holster</b>Still reads wrong across multiple passes. Corrected from a filled holster to a soft pouch to a structured shape, none accepted. Likely a paint fix rather than a prompt fix.</li>
+      <li><b>Composition fidelity on the cave shot</b>Repeated rebuilds drifted from the approved frame. The reliable path is to upload the approved graded frame into Higgsfield and condition on it directly, rather than on its ancestor.</li>
+      <li><b>Flying helicopters</b>Rotor blades, tail rotors and downwash are outside what these video models resolve — blade count and rotation direction break frame to frame. Keep aircraft distant, small and partly obscured, or shoot as a plate.</li>
+      <li><b>Foliage interaction</b>No collision model. Leaves pass through the body rather than bending around it. Density belongs in the foreground and background; the subject needs a comparatively clear lane.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="band-head">
+      <span class="num">§ 07</span>
+      <h2>Job ledger</h2>
+    </div>
+    <div class="scroller">
+      <table>
+        <caption>Selected jobs · Higgsfield</caption>
+        <thead>
+          <tr><th>Stage</th><th>Model</th><th>Content</th><th>Job</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Sheet 01</td><td>Nano Banana Pro</td><td>First three-panel pass, counts pinned</td><td class="id">a526d19c</td></tr>
+          <tr><td>Sheet 02</td><td>Nano Banana Pro</td><td>Olive suit, bloused trousers, black holster, chest knife</td><td class="id">19805d60</td></tr>
+          <tr><td>Sheet 03</td><td>Nano Banana Pro</td><td>Jungle boots, webbing chin strap, visor optics</td><td class="id">b82aa4da</td></tr>
+          <tr><td>Sheet 04</td><td>Nano Banana Pro</td><td>Insignia erase-and-add, black visor, heavy weathering</td><td class="id">07c8cb98</td></tr>
+          <tr><td>Element</td><td>Nano Banana Pro</td><td>Clean plate, burn-in stripped, registered</td><td class="id">7c96fb9c</td></tr>
+          <tr><td>Plate</td><td>Cinema Studio 2.5</td><td>Crash site, cave wide</td><td class="id">3aebc3cb</td></tr>
+          <tr><td>Plate</td><td>Cinema Studio 2.5</td><td>Water level, both characters</td><td class="id">37d4b486</td></tr>
+          <tr><td>Plate</td><td>Cinema Studio 2.5</td><td>Jungle run, side-on, closed canopy</td><td class="id">80db8048</td></tr>
+          <tr><td>Plate</td><td>Cinema Studio 2.5</td><td>Run final — visor up, wound, mud, foreground</td><td class="id">2a4ceb7f</td></tr>
+          <tr><td>Video</td><td>Seedance 2.0</td><td>The stalk, 5s</td><td class="id">4ccfa859</td></tr>
+          <tr><td>Video</td><td>Seedance 2.0</td><td>The stalk, tracer pass, 5s</td><td class="id">7fc6efca</td></tr>
+          <tr><td>Video</td><td>Seedance 2.0</td><td>The run, 6s</td><td class="id">1d66fe92</td></tr>
+          <tr><td>Video</td><td>Seedance 2.0</td><td>The run final, 6s</td><td class="id">f4f0d271</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Element registered 08.26.2026 · Higgsfield</p>
+    <p>Character and likeness wholly synthetic</p>
+  </div>
+</footer>
+
+</body>
+</html>
